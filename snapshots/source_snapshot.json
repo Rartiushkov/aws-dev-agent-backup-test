@@ -1,0 +1,2515 @@
+{
+  "captured_at": "2026-03-19T13:46:24.628587+00:00",
+  "account_id": "027087672282",
+  "region": "us-east-1",
+  "source_env": "",
+  "team": "",
+  "lambda_functions": [
+    {
+      "FunctionName": "remediator",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:remediator",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::027087672282:role/remediator-role",
+      "Handler": "index.handler",
+      "CodeSize": 3852688,
+      "Description": "",
+      "Timeout": 60,
+      "MemorySize": 512,
+      "LastModified": "2026-03-02T18:44:23.000+0000",
+      "CodeSha256": "InI3hYdguH3xFK+AC+2nyRxETzPDgwdCJwsXupNGPJM=",
+      "Version": "$LATEST",
+      "Environment": {
+        "Variables": {
+          "PLANS_TABLE": "agent_fix_plans",
+          "BEDROCK_MODEL_ID": "global.anthropic.claude-sonnet-4-20250514-v1:0",
+          "REGION": "us-east-1"
+        }
+      },
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "7af5ae3e-b7b4-48df-b79e-312edff45335",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/remediator"
+      }
+    },
+    {
+      "FunctionName": "task-dispatcher",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:task-dispatcher",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::027087672282:role/task-dispatcher-role",
+      "Handler": "index.handler",
+      "CodeSize": 2971378,
+      "Description": "",
+      "Timeout": 15,
+      "MemorySize": 256,
+      "LastModified": "2026-02-23T07:58:54.000+0000",
+      "CodeSha256": "tmPr0QaIaIP15xv+0imdMRY0baHZ83524WDu4l2tJQg=",
+      "Version": "$LATEST",
+      "Environment": {
+        "Variables": {
+          "FIX_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/027087672282/agent-fix-tasks.fifo"
+        }
+      },
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "8c1f4bf0-4f08-416d-b6cc-e36cb83baae6",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/task-dispatcher"
+      }
+    },
+    {
+      "FunctionName": "ai-orchestrator",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:ai-orchestrator",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::027087672282:role/plan-executor-role",
+      "Handler": "index.handler",
+      "CodeSize": 3863503,
+      "Description": "",
+      "Timeout": 3,
+      "MemorySize": 128,
+      "LastModified": "2026-03-02T17:34:17.000+0000",
+      "CodeSha256": "tFQlFUNRSbH0p+mRh+Whk6OEubtt6OBXyEhcI8QlXQY=",
+      "Version": "$LATEST",
+      "Environment": {
+        "Variables": {
+          "PLANS_TABLE": "agent_fix_plans"
+        }
+      },
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "4a5f0a75-1dcf-4365-a380-f8309a289619",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/ai-orchestrator"
+      }
+    },
+    {
+      "FunctionName": "connector-worker",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:connector-worker",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::027087672282:role/setup-agent-role",
+      "Handler": "index.handler",
+      "CodeSize": 1056,
+      "Description": "",
+      "Timeout": 30,
+      "MemorySize": 256,
+      "LastModified": "2026-02-28T05:52:56.000+0000",
+      "CodeSha256": "JesixLSu1fC6/zovUMNEot3oRnFhxLt2VEReSeFUffo=",
+      "Version": "$LATEST",
+      "Environment": {
+        "Variables": {
+          "OUT_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/027087672282/agent-fix-tasks.fifo",
+          "QUEUE_NAME": "connector-tasks.fifo",
+          "REGION": "us-east-1"
+        }
+      },
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "38fafbb1-2822-434b-872c-3427fdd91b1c",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/connector-worker"
+      }
+    },
+    {
+      "FunctionName": "agent-planner",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:agent-planner",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::027087672282:role/agent-planner-role",
+      "Handler": "agent-planner/index.handler",
+      "CodeSize": 4145721,
+      "Description": "",
+      "Timeout": 30,
+      "MemorySize": 256,
+      "LastModified": "2026-03-04T20:41:33.000+0000",
+      "CodeSha256": "vfHiazTLKdMfdyx6xl2IAdSV5wrd30OP0hBSGWefVtk=",
+      "Version": "$LATEST",
+      "Environment": {
+        "Variables": {
+          "EXECUTOR_QUEUE_URL": "https://sqs.us-east-1.amazonaws.com/027087672282/plan-executor-queue",
+          "PLANS_TABLE": "agent_fix_plans",
+          "BEDROCK_MODEL": "mistral.ministral-3-8b-instruct"
+        }
+      },
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "a32a8e56-c2e5-433f-8315-82c2941a43bb",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/agent-planner"
+      }
+    },
+    {
+      "FunctionName": "setup-agent",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:setup-agent",
+      "Runtime": "python3.12",
+      "Role": "arn:aws:iam::027087672282:role/setup-agent-role",
+      "Handler": "lambda_function.handler",
+      "CodeSize": 2490,
+      "Description": "",
+      "Timeout": 30,
+      "MemorySize": 256,
+      "LastModified": "2026-02-22T19:01:34.000+0000",
+      "CodeSha256": "yB846DRwG30oBvG0be9gRaF1P8Hx02N1tyES83me3TM=",
+      "Version": "$LATEST",
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "73e7959b-63bf-4084-98f6-0a3729d75342",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/setup-agent"
+      }
+    },
+    {
+      "FunctionName": "test-lambda-integration",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:test-lambda-integration",
+      "Runtime": "python3.11",
+      "Role": "arn:aws:iam::027087672282:role/lambda-basic-role",
+      "Handler": "lambda_function.handler",
+      "CodeSize": 1603,
+      "Description": "",
+      "Timeout": 3,
+      "MemorySize": 128,
+      "LastModified": "2026-03-19T08:39:58.000+0000",
+      "CodeSha256": "fFHt1kuwzz7A2ASkmoHNwsXL7Nh3qBqirv9qz9SppAw=",
+      "Version": "$LATEST",
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "01c1688a-744d-4b0e-81b9-3e457cd7f256",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/test-lambda-integration"
+      }
+    },
+    {
+      "FunctionName": "plan-executor",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:plan-executor",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::027087672282:role/plan-executor-role",
+      "Handler": "index.handler",
+      "CodeSize": 5817593,
+      "Description": "reload-secure-1772647748",
+      "Timeout": 30,
+      "MemorySize": 256,
+      "LastModified": "2026-03-17T16:08:45.000+0000",
+      "CodeSha256": "nX11d9Utju29efU7RD5bWdEGHID0TU4KUZzuqYpn6Tk=",
+      "Version": "$LATEST",
+      "Environment": {
+        "Variables": {
+          "GITHUB_SECRET_ID": "hippa-signer/github/pat",
+          "GITHUB_REPO": "hippa-signer",
+          "GITHUB_OWNER": "Rartiushkov",
+          "PLANS_TABLE": "agent_fix_plans",
+          "BATCH_LIMIT": "10",
+          "GITHUB_BASE_BRANCH": "main"
+        }
+      },
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "14673f9f-8d66-42a3-b5ee-cfe92dc0d7c4",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/plan-executor"
+      }
+    },
+    {
+      "FunctionName": "hello-world-fn",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:hello-world-fn",
+      "Runtime": "python3.11",
+      "Role": "arn:aws:iam::027087672282:role/lambda-basic-role",
+      "Handler": "lambda_function.handler",
+      "CodeSize": 218,
+      "Description": "",
+      "Timeout": 3,
+      "MemorySize": 128,
+      "LastModified": "2026-03-19T08:33:46.000+0000",
+      "CodeSha256": "zuz4886lbcUeyn3b21aL/z/n8v2+u+zC/cTLHJK5GnI=",
+      "Version": "$LATEST",
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "03d39f82-d3d6-497d-9710-60a337563007",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/hello-world-fn"
+      }
+    },
+    {
+      "FunctionName": "log-collector",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:log-collector",
+      "Runtime": "nodejs20.x",
+      "Role": "arn:aws:iam::027087672282:role/setup-agent-role",
+      "Handler": "index.handler",
+      "CodeSize": 1367,
+      "Description": "",
+      "Timeout": 30,
+      "MemorySize": 256,
+      "LastModified": "2026-02-23T06:43:05.000+0000",
+      "CodeSha256": "bTr3fEcjasdq4tjNxvNMkBleZpZysL36BviXG0jwC98=",
+      "Version": "$LATEST",
+      "Environment": {
+        "Variables": {
+          "ERRORS_TABLE": "agent_errors"
+        }
+      },
+      "TracingConfig": {
+        "Mode": "PassThrough"
+      },
+      "RevisionId": "7d16ee01-ab42-4134-886f-55be2591f1b0",
+      "PackageType": "Zip",
+      "Architectures": [
+        "x86_64"
+      ],
+      "EphemeralStorage": {
+        "Size": 512
+      },
+      "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+      },
+      "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/log-collector"
+      }
+    }
+  ],
+  "lambda_event_source_mappings": [
+    {
+      "UUID": "55dbb09e-8b4d-4594-8c41-8fa4181ad929",
+      "BatchSize": 1,
+      "MaximumBatchingWindowInSeconds": 0,
+      "EventSourceArn": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks.fifo",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:remediator",
+      "LastModified": "2026-02-23 11:12:54.222000+03:00",
+      "State": "Enabled",
+      "StateTransitionReason": "USER_INITIATED",
+      "FunctionResponseTypes": [],
+      "EventSourceMappingArn": "arn:aws:lambda:us-east-1:027087672282:event-source-mapping:55dbb09e-8b4d-4594-8c41-8fa4181ad929"
+    },
+    {
+      "UUID": "3f3bd44c-b2cb-432d-b97c-d34246296a1d",
+      "StartingPosition": "LATEST",
+      "BatchSize": 10,
+      "MaximumBatchingWindowInSeconds": 0,
+      "ParallelizationFactor": 1,
+      "EventSourceArn": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_errors/stream/2026-02-23T07:46:15.921",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:task-dispatcher",
+      "LastModified": "2026-03-19 14:49:00+03:00",
+      "LastProcessingResult": "OK",
+      "State": "Enabled",
+      "StateTransitionReason": "User action",
+      "DestinationConfig": {
+        "OnFailure": {}
+      },
+      "MaximumRecordAgeInSeconds": -1,
+      "BisectBatchOnFunctionError": false,
+      "MaximumRetryAttempts": -1,
+      "TumblingWindowInSeconds": 0,
+      "FunctionResponseTypes": [],
+      "EventSourceMappingArn": "arn:aws:lambda:us-east-1:027087672282:event-source-mapping:3f3bd44c-b2cb-432d-b97c-d34246296a1d"
+    },
+    {
+      "UUID": "e1eb804b-5d2c-4c56-b1db-4aa5a8107250",
+      "BatchSize": 10,
+      "MaximumBatchingWindowInSeconds": 0,
+      "EventSourceArn": "arn:aws:sqs:us-east-1:027087672282:connector-tasks.fifo",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:connector-worker",
+      "LastModified": "2026-03-17 22:11:05.465000+03:00",
+      "State": "Disabled",
+      "StateTransitionReason": "USER_INITIATED",
+      "FunctionResponseTypes": [],
+      "EventSourceMappingArn": "arn:aws:lambda:us-east-1:027087672282:event-source-mapping:e1eb804b-5d2c-4c56-b1db-4aa5a8107250"
+    },
+    {
+      "UUID": "715dc62f-47bf-4f1f-b8fb-9d25947dc437",
+      "BatchSize": 1,
+      "MaximumBatchingWindowInSeconds": 0,
+      "EventSourceArn": "arn:aws:sqs:us-east-1:027087672282:agent-error-queue",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:agent-planner",
+      "LastModified": "2026-03-04 21:48:03.894000+03:00",
+      "State": "Enabled",
+      "StateTransitionReason": "USER_INITIATED",
+      "FunctionResponseTypes": [],
+      "EventSourceMappingArn": "arn:aws:lambda:us-east-1:027087672282:event-source-mapping:715dc62f-47bf-4f1f-b8fb-9d25947dc437"
+    },
+    {
+      "UUID": "4b361b04-2403-4343-aa61-32e97d094f82",
+      "BatchSize": 1,
+      "MaximumBatchingWindowInSeconds": 0,
+      "EventSourceArn": "arn:aws:sqs:us-east-1:027087672282:plan-executor-queue",
+      "FunctionArn": "arn:aws:lambda:us-east-1:027087672282:function:plan-executor",
+      "LastModified": "2026-03-04 21:21:52.469000+03:00",
+      "State": "Enabled",
+      "StateTransitionReason": "USER_INITIATED",
+      "FunctionResponseTypes": [],
+      "EventSourceMappingArn": "arn:aws:lambda:us-east-1:027087672282:event-source-mapping:4b361b04-2403-4343-aa61-32e97d094f82"
+    }
+  ],
+  "lambda_permissions": [
+    {
+      "FunctionName": "plan-executor",
+      "Policy": {
+        "Version": "2012-10-17",
+        "Id": "default",
+        "Statement": [
+          {
+            "Sid": "plan-executor-every-minute-invoke",
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "events.amazonaws.com"
+            },
+            "Action": "lambda:InvokeFunction",
+            "Resource": "arn:aws:lambda:us-east-1:027087672282:function:plan-executor",
+            "Condition": {
+              "ArnLike": {
+                "AWS:SourceArn": "arn:aws:events:us-east-1:027087672282:rule/plan-executor-every-minute"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "FunctionName": "log-collector",
+      "Policy": {
+        "Version": "2012-10-17",
+        "Id": "default",
+        "Statement": [
+          {
+            "Sid": "cwlogs-invoke-connector-worker",
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "logs.amazonaws.com"
+            },
+            "Action": "lambda:InvokeFunction",
+            "Resource": "arn:aws:lambda:us-east-1:027087672282:function:log-collector",
+            "Condition": {
+              "ArnLike": {
+                "AWS:SourceArn": "arn:aws:logs:us-east-1:027087672282:log-group:/aws/lambda/connector-worker:*"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "iam_roles": [
+    {
+      "RoleName": "remediator-role",
+      "Arn": "arn:aws:iam::027087672282:role/remediator-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "Description": "Cloned from remediator-role",
+      "Path": "/",
+      "ManagedPolicies": [
+        {
+          "PolicyName": "AWSLambdaSQSQueueExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaSQSQueueExecutionRole"
+        },
+        {
+          "PolicyName": "AWSLambdaBasicExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        }
+      ],
+      "InlinePolicies": [
+        {
+          "PolicyName": "allow-bedrock-invoke",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "AllowInvokeBedrock",
+                "Effect": "Allow",
+                "Action": [
+                  "bedrock:InvokeModel"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "remediator-inline",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "PollFixQueue",
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:ReceiveMessage",
+                  "sqs:DeleteMessage",
+                  "sqs:GetQueueAttributes",
+                  "sqs:ChangeMessageVisibility"
+                ],
+                "Resource": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks.fifo"
+              },
+              {
+                "Sid": "WritePlans",
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:PutItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:GetItem"
+                ],
+                "Resource": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "remediator-sqs-inline",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "PollFixQueue",
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:ReceiveMessage",
+                  "sqs:DeleteMessage",
+                  "sqs:GetQueueAttributes",
+                  "sqs:ChangeMessageVisibility"
+                ],
+                "Resource": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks.fifo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "RoleName": "task-dispatcher-role",
+      "Arn": "arn:aws:iam::027087672282:role/task-dispatcher-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "Description": "Cloned from task-dispatcher-role",
+      "Path": "/",
+      "ManagedPolicies": [
+        {
+          "PolicyName": "AWSLambdaDynamoDBExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaDynamoDBExecutionRole"
+        },
+        {
+          "PolicyName": "AWSLambdaBasicExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        }
+      ],
+      "InlinePolicies": [
+        {
+          "PolicyName": "task-dispatcher-inline",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "DynamoDbStreamsReadCompatibility",
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:DescribeStream",
+                  "dynamodb:GetRecords",
+                  "dynamodb:GetShardIterator",
+                  "dynamodb:ListStreams",
+                  "dynamodbstreams:DescribeStream",
+                  "dynamodbstreams:GetRecords",
+                  "dynamodbstreams:GetShardIterator",
+                  "dynamodbstreams:ListStreams"
+                ],
+                "Resource": "*"
+              },
+              {
+                "Sid": "SendFixTasks",
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:SendMessage",
+                  "sqs:GetQueueAttributes"
+                ],
+                "Resource": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks.fifo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "RoleName": "plan-executor-role",
+      "Arn": "arn:aws:iam::027087672282:role/plan-executor-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "Description": "Cloned from plan-executor-role",
+      "Path": "/",
+      "ManagedPolicies": [
+        {
+          "PolicyName": "AWSLambdaSQSQueueExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaSQSQueueExecutionRole"
+        },
+        {
+          "PolicyName": "AWSLambdaBasicExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        }
+      ],
+      "InlinePolicies": [
+        {
+          "PolicyName": "agent-fix-plans-ddb-access",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "QueryStatusIndex",
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:Query"
+                ],
+                "Resource": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans/index/StatusIndex"
+              },
+              {
+                "Sid": "ReadWritePlansTable",
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:GetItem",
+                  "dynamodb:UpdateItem",
+                  "dynamodb:PutItem"
+                ],
+                "Resource": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "allow-putrolepolicy-setup-agent",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "iam:PutRolePolicy",
+                  "iam:GetRole",
+                  "iam:GetRolePolicy"
+                ],
+                "Resource": "arn:aws:iam::027087672282:role/setup-agent-role"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "allow-sqs-receive",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:ReceiveMessage",
+                  "sqs:DeleteMessage",
+                  "sqs:GetQueueAttributes"
+                ],
+                "Resource": "arn:aws:sqs:us-east-1:027087672282:plan-executor-queue"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "AllowBedrockInvoke",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "bedrock:InvokeModel",
+                  "bedrock:InvokeModelWithResponseStream"
+                ],
+                "Resource": "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-haiku-20240307-v1:0"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "AllowSQSCreate",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:SendMessage",
+                  "sqs:GetQueueAttributes",
+                  "sqs:GetQueueUrl"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "plan-executor-ddb-plans",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "PlansTableAndIndexAccess",
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:Query",
+                  "dynamodb:GetItem",
+                  "dynamodb:UpdateItem"
+                ],
+                "Resource": [
+                  "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans",
+                  "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans/index/StatusIndex"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "plan-executor-role-inline",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "ReadWritePlans",
+                "Effect": "Allow",
+                "Action": [
+                  "dynamodb:Scan",
+                  "dynamodb:Query",
+                  "dynamodb:GetItem",
+                  "dynamodb:UpdateItem"
+                ],
+                "Resource": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "plan-executor-sqs-create-test",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:CreateQueue",
+                  "sqs:GetQueueUrl",
+                  "sqs:GetQueueAttributes"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "PlanExecutorReadSecrets",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "ReadGithubPatSecret",
+                "Effect": "Allow",
+                "Action": [
+                  "secretsmanager:GetSecretValue"
+                ],
+                "Resource": [
+                  "arn:aws:secretsmanager:us-east-1:027087672282:secret:hippa-signer/github/pat-XPcYpy"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "RoleName": "agent-planner-role",
+      "Arn": "arn:aws:iam::027087672282:role/agent-planner-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "Description": "Cloned from agent-planner-role",
+      "Path": "/",
+      "ManagedPolicies": [
+        {
+          "PolicyName": "AWSLambdaSQSQueueExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaSQSQueueExecutionRole"
+        },
+        {
+          "PolicyName": "AWSLambdaBasicExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        },
+        {
+          "PolicyName": "AmazonDynamoDBFullAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
+        },
+        {
+          "PolicyName": "AmazonBedrockFullAccess",
+          "PolicyArn": "arn:aws:iam::aws:policy/AmazonBedrockFullAccess"
+        }
+      ],
+      "InlinePolicies": [
+        {
+          "PolicyName": "allow-read-error-queue",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": [
+                  "sqs:ReceiveMessage",
+                  "sqs:DeleteMessage",
+                  "sqs:GetQueueAttributes",
+                  "sqs:GetQueueUrl"
+                ],
+                "Resource": "arn:aws:sqs:us-east-1:027087672282:agent-error-queue"
+              }
+            ]
+          }
+        },
+        {
+          "PolicyName": "allow-send-executor-queue",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "sqs:SendMessage",
+                "Resource": "arn:aws:sqs:us-east-1:027087672282:plan-executor-queue"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "RoleName": "lambda-basic-role",
+      "Arn": "arn:aws:iam::027087672282:role/lambda-basic-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Service": "lambda.amazonaws.com"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "Description": "Cloned from lambda-basic-role",
+      "Path": "/",
+      "ManagedPolicies": [
+        {
+          "PolicyName": "AWSLambdaBasicExecutionRole",
+          "PolicyArn": "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+        }
+      ],
+      "InlinePolicies": []
+    }
+  ],
+  "sqs_queues": [
+    {
+      "QueueName": "agent-error-queue",
+      "QueueUrl": "https://sqs.us-east-1.amazonaws.com/027087672282/agent-error-queue",
+      "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:027087672282:agent-error-queue",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1772649935",
+        "LastModifiedTimestamp": "1772649935",
+        "VisibilityTimeout": "30",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "345600",
+        "DelaySeconds": "0",
+        "ReceiveMessageWaitTimeSeconds": "0",
+        "SqsManagedSseEnabled": "true"
+      },
+      "Tags": {}
+    },
+    {
+      "QueueName": "agent-fix-tasks-dlq.fifo",
+      "QueueUrl": "https://sqs.us-east-1.amazonaws.com/027087672282/agent-fix-tasks-dlq.fifo",
+      "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks-dlq.fifo",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1771832617",
+        "LastModifiedTimestamp": "1771832617",
+        "VisibilityTimeout": "30",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "345600",
+        "DelaySeconds": "0",
+        "ReceiveMessageWaitTimeSeconds": "0",
+        "SqsManagedSseEnabled": "true",
+        "FifoQueue": "true",
+        "DeduplicationScope": "queue",
+        "FifoThroughputLimit": "perQueue",
+        "ContentBasedDeduplication": "true"
+      },
+      "Tags": {}
+    },
+    {
+      "QueueName": "agent-fix-tasks.fifo",
+      "QueueUrl": "https://sqs.us-east-1.amazonaws.com/027087672282/agent-fix-tasks.fifo",
+      "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks.fifo",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1771832736",
+        "LastModifiedTimestamp": "1771832736",
+        "VisibilityTimeout": "30",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "345600",
+        "DelaySeconds": "0",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks-dlq.fifo\",\"maxReceiveCount\":5}",
+        "ReceiveMessageWaitTimeSeconds": "0",
+        "SqsManagedSseEnabled": "true",
+        "FifoQueue": "true",
+        "DeduplicationScope": "queue",
+        "FifoThroughputLimit": "perQueue",
+        "ContentBasedDeduplication": "true"
+      },
+      "Tags": {}
+    },
+    {
+      "QueueName": "connector-tasks.fifo",
+      "QueueUrl": "https://sqs.us-east-1.amazonaws.com/027087672282/connector-tasks.fifo",
+      "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:027087672282:connector-tasks.fifo",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1771773507",
+        "LastModifiedTimestamp": "1771773507",
+        "VisibilityTimeout": "60",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "345600",
+        "DelaySeconds": "0",
+        "ReceiveMessageWaitTimeSeconds": "0",
+        "SqsManagedSseEnabled": "true",
+        "FifoQueue": "true",
+        "DeduplicationScope": "queue",
+        "FifoThroughputLimit": "perQueue",
+        "ContentBasedDeduplication": "false"
+      },
+      "Tags": {}
+    },
+    {
+      "QueueName": "plan-executor-queue",
+      "QueueUrl": "https://sqs.us-east-1.amazonaws.com/027087672282/plan-executor-queue",
+      "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:027087672282:plan-executor-queue",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1772648479",
+        "LastModifiedTimestamp": "1772648479",
+        "VisibilityTimeout": "30",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "345600",
+        "DelaySeconds": "0",
+        "ReceiveMessageWaitTimeSeconds": "0",
+        "SqsManagedSseEnabled": "true"
+      },
+      "Tags": {}
+    }
+  ],
+  "sns_topics": [],
+  "secrets": [
+    {
+      "ARN": "arn:aws:secretsmanager:us-east-1:027087672282:secret:hippa-signer/github/pat-XPcYpy",
+      "Name": "hippa-signer/github/pat",
+      "Description": "",
+      "KmsKeyId": null,
+      "Tags": [],
+      "HasSecretString": true,
+      "HasSecretBinary": false,
+      "VersionId": "07dc162a-3b2c-43d5-9e20-e7fe7b49d0de"
+    }
+  ],
+  "dynamodb_tables": [
+    {
+      "Table": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "sk",
+            "AttributeType": "S"
+          }
+        ],
+        "TableName": "agent_errors",
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "sk",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-02-23 10:36:17.982000+03:00",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 5947,
+        "ItemCount": 11,
+        "TableArn": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_errors",
+        "TableId": "5910f5d8-7d14-4ed7-8c97-74f193e5c8a1",
+        "BillingModeSummary": {
+          "BillingMode": "PAY_PER_REQUEST",
+          "LastUpdateToPayPerRequestDateTime": "2026-02-23 10:36:17.982000+03:00"
+        },
+        "StreamSpecification": {
+          "StreamEnabled": true,
+          "StreamViewType": "NEW_IMAGE"
+        },
+        "LatestStreamLabel": "2026-02-23T07:46:15.921",
+        "LatestStreamArn": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_errors/stream/2026-02-23T07:46:15.921",
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      },
+      "Tags": [],
+      "TimeToLiveDescription": {
+        "TimeToLiveStatus": "DISABLED"
+      },
+      "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+          "PointInTimeRecoveryStatus": "DISABLED"
+        }
+      }
+    },
+    {
+      "Table": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "createdAt",
+            "AttributeType": "N"
+          },
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "sk",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "status",
+            "AttributeType": "S"
+          }
+        ],
+        "TableName": "agent_fix_plans",
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "sk",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-02-23 11:11:34.240000+03:00",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 73933,
+        "ItemCount": 105,
+        "TableArn": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans",
+        "TableId": "a5f77181-3fbe-4028-bf64-6d6cef67a4a6",
+        "BillingModeSummary": {
+          "BillingMode": "PAY_PER_REQUEST",
+          "LastUpdateToPayPerRequestDateTime": "2026-02-23 11:11:34.240000+03:00"
+        },
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "StatusIndex",
+            "KeySchema": [
+              {
+                "AttributeName": "status",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "createdAt",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "ALL"
+            },
+            "IndexStatus": "ACTIVE",
+            "ProvisionedThroughput": {
+              "NumberOfDecreasesToday": 0,
+              "ReadCapacityUnits": 0,
+              "WriteCapacityUnits": 0
+            },
+            "IndexSizeBytes": 73100,
+            "ItemCount": 98,
+            "IndexArn": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans/index/StatusIndex",
+            "WarmThroughput": {
+              "ReadUnitsPerSecond": 12000,
+              "WriteUnitsPerSecond": 4000,
+              "Status": "ACTIVE"
+            }
+          }
+        ],
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      },
+      "Tags": [],
+      "TimeToLiveDescription": {
+        "TimeToLiveStatus": "DISABLED"
+      },
+      "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+          "PointInTimeRecoveryStatus": "DISABLED"
+        }
+      }
+    },
+    {
+      "Table": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "taskId",
+            "AttributeType": "S"
+          }
+        ],
+        "TableName": "agent_tasks",
+        "KeySchema": [
+          {
+            "AttributeName": "taskId",
+            "KeyType": "HASH"
+          }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-03-05 11:11:58.981000+03:00",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 69,
+        "ItemCount": 1,
+        "TableArn": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_tasks",
+        "TableId": "dcc4053b-4870-4140-9f37-d0cece1dce3e",
+        "BillingModeSummary": {
+          "BillingMode": "PAY_PER_REQUEST",
+          "LastUpdateToPayPerRequestDateTime": "2026-03-05 11:11:58.981000+03:00"
+        },
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      },
+      "Tags": [],
+      "TimeToLiveDescription": {
+        "TimeToLiveStatus": "DISABLED"
+      },
+      "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+          "PointInTimeRecoveryStatus": "DISABLED"
+        }
+      }
+    },
+    {
+      "Table": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "clinic_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "whatsapp_to",
+            "AttributeType": "S"
+          }
+        ],
+        "TableName": "clinics",
+        "KeySchema": [
+          {
+            "AttributeName": "clinic_id",
+            "KeyType": "HASH"
+          }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-02-22 17:39:42.139000+03:00",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:us-east-1:027087672282:table/clinics",
+        "TableId": "befde293-36c9-4074-a452-9e9972ce6e0f",
+        "BillingModeSummary": {
+          "BillingMode": "PAY_PER_REQUEST",
+          "LastUpdateToPayPerRequestDateTime": "2026-02-22 17:39:42.139000+03:00"
+        },
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "WhatsAppToIndex",
+            "KeySchema": [
+              {
+                "AttributeName": "whatsapp_to",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "clinic_id",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "ALL"
+            },
+            "IndexStatus": "ACTIVE",
+            "ProvisionedThroughput": {
+              "NumberOfDecreasesToday": 0,
+              "ReadCapacityUnits": 0,
+              "WriteCapacityUnits": 0
+            },
+            "IndexSizeBytes": 0,
+            "ItemCount": 0,
+            "IndexArn": "arn:aws:dynamodb:us-east-1:027087672282:table/clinics/index/WhatsAppToIndex",
+            "WarmThroughput": {
+              "ReadUnitsPerSecond": 12000,
+              "WriteUnitsPerSecond": 4000,
+              "Status": "ACTIVE"
+            }
+          }
+        ],
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      },
+      "Tags": [],
+      "TimeToLiveDescription": {
+        "TimeToLiveStatus": "DISABLED"
+      },
+      "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+          "PointInTimeRecoveryStatus": "DISABLED"
+        }
+      }
+    },
+    {
+      "Table": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "clinic_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "event_ts",
+            "AttributeType": "S"
+          }
+        ],
+        "TableName": "consent_events",
+        "KeySchema": [
+          {
+            "AttributeName": "clinic_id",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "event_ts",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-02-22 18:03:06.904000+03:00",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:us-east-1:027087672282:table/consent_events",
+        "TableId": "5d8b41b8-f7fe-45bc-9641-50ea4c12191e",
+        "BillingModeSummary": {
+          "BillingMode": "PAY_PER_REQUEST",
+          "LastUpdateToPayPerRequestDateTime": "2026-02-22 18:03:06.904000+03:00"
+        },
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      },
+      "Tags": [],
+      "TimeToLiveDescription": {
+        "TimeToLiveStatus": "DISABLED"
+      },
+      "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+          "PointInTimeRecoveryStatus": "DISABLED"
+        }
+      }
+    },
+    {
+      "Table": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "clinic_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "consent_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "dropbox_sig_id",
+            "AttributeType": "S"
+          }
+        ],
+        "TableName": "consents",
+        "KeySchema": [
+          {
+            "AttributeName": "clinic_id",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "consent_id",
+            "KeyType": "RANGE"
+          }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-02-22 17:50:16.739000+03:00",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:us-east-1:027087672282:table/consents",
+        "TableId": "6f7265c9-5b85-4f56-b4ec-3909e3ec77d2",
+        "BillingModeSummary": {
+          "BillingMode": "PAY_PER_REQUEST",
+          "LastUpdateToPayPerRequestDateTime": "2026-02-22 17:50:16.739000+03:00"
+        },
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "DropboxSigIndex",
+            "KeySchema": [
+              {
+                "AttributeName": "dropbox_sig_id",
+                "KeyType": "HASH"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "ALL"
+            },
+            "IndexStatus": "ACTIVE",
+            "ProvisionedThroughput": {
+              "NumberOfDecreasesToday": 0,
+              "ReadCapacityUnits": 0,
+              "WriteCapacityUnits": 0
+            },
+            "IndexSizeBytes": 0,
+            "ItemCount": 0,
+            "IndexArn": "arn:aws:dynamodb:us-east-1:027087672282:table/consents/index/DropboxSigIndex",
+            "WarmThroughput": {
+              "ReadUnitsPerSecond": 12000,
+              "WriteUnitsPerSecond": 4000,
+              "Status": "ACTIVE"
+            }
+          }
+        ],
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      },
+      "Tags": [],
+      "TimeToLiveDescription": {
+        "TimeToLiveStatus": "DISABLED"
+      },
+      "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+          "PointInTimeRecoveryStatus": "DISABLED"
+        }
+      }
+    },
+    {
+      "Table": {
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "pk",
+            "AttributeType": "S"
+          }
+        ],
+        "TableName": "idempotency_locks",
+        "KeySchema": [
+          {
+            "AttributeName": "pk",
+            "KeyType": "HASH"
+          }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-02-22 18:03:27.093000+03:00",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:us-east-1:027087672282:table/idempotency_locks",
+        "TableId": "c6fdda96-d1cf-4ae2-89bb-010d38b5a479",
+        "BillingModeSummary": {
+          "BillingMode": "PAY_PER_REQUEST",
+          "LastUpdateToPayPerRequestDateTime": "2026-02-22 18:03:27.093000+03:00"
+        },
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      },
+      "Tags": [],
+      "TimeToLiveDescription": {
+        "TimeToLiveStatus": "ENABLED",
+        "AttributeName": "ttl"
+      },
+      "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+          "PointInTimeRecoveryStatus": "DISABLED"
+        }
+      }
+    }
+  ],
+  "api_gateways": [],
+  "codebuild_projects": [
+    {
+      "name": "aws-dev-agent-tests",
+      "arn": "arn:aws:codebuild:us-east-1:027087672282:project/aws-dev-agent-tests",
+      "source": {
+        "type": "S3",
+        "location": "aws-dev-agent-codebuild-artifacts-027087672282-us-east-1/source/aws-dev-agent-source.zip",
+        "insecureSsl": false
+      },
+      "artifacts": {
+        "type": "S3",
+        "location": "aws-dev-agent-codebuild-artifacts-027087672282-us-east-1",
+        "namespaceType": "NONE",
+        "name": "aws-dev-agent-tests-artifacts",
+        "packaging": "ZIP",
+        "encryptionDisabled": false
+      },
+      "cache": {
+        "type": "NO_CACHE"
+      },
+      "environment": {
+        "type": "LINUX_CONTAINER",
+        "image": "aws/codebuild/standard:7.0",
+        "computeType": "BUILD_GENERAL1_SMALL",
+        "environmentVariables": [],
+        "privilegedMode": false,
+        "imagePullCredentialsType": "CODEBUILD"
+      },
+      "serviceRole": "arn:aws:iam::027087672282:role/aws-dev-agent-codebuild-role",
+      "timeoutInMinutes": 30,
+      "queuedTimeoutInMinutes": 480,
+      "encryptionKey": "arn:aws:kms:us-east-1:027087672282:alias/aws/s3",
+      "tags": [],
+      "created": "2026-03-19 12:06:35.523000+03:00",
+      "lastModified": "2026-03-19 12:07:38.599000+03:00",
+      "badge": {
+        "badgeEnabled": false
+      },
+      "projectVisibility": "PRIVATE"
+    }
+  ],
+  "s3_buckets": [
+    {
+      "Name": "aws-dev-agent-codebuild-artifacts-027087672282-us-east-1",
+      "Region": "us-east-1",
+      "CreationDate": "2026-03-19 09:06:05+00:00",
+      "Tags": []
+    },
+    {
+      "Name": "hippa-signer-artifacts-027087672282",
+      "Region": "us-east-1",
+      "CreationDate": "2026-02-22 15:37:21+00:00",
+      "Tags": []
+    }
+  ],
+  "cloudformation_stacks": [
+    {
+      "StackId": "arn:aws:cloudformation:us-east-1:027087672282:stack/Infra-ECS-Cluster-carefree-crocodile-bf3zi5-326d268b/2f067e50-2395-11f1-9077-0affcfc5914f",
+      "StackName": "Infra-ECS-Cluster-carefree-crocodile-bf3zi5-326d268b",
+      "TemplateDescription": "The template used to create an ECS Cluster from the ECS Console.",
+      "CreationTime": "2026-03-19 13:11:47.152000+00:00",
+      "StackStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackDriftStatus": "NOT_CHECKED"
+      },
+      "LastOperations": [
+        {
+          "OperationType": "CREATE_STACK",
+          "OperationId": "88d68997-6795-4498-81e1-a90d2183457d"
+        }
+      ]
+    }
+  ],
+  "load_balancers": [],
+  "security_groups": [
+    {
+      "GroupId": "sg-090d92bd87212a26f",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "VpcId": "vpc-03d4bf4fd56283eb5",
+      "SecurityGroupArn": "arn:aws:ec2:us-east-1:027087672282:security-group/sg-090d92bd87212a26f",
+      "OwnerId": "027087672282",
+      "GroupName": "default",
+      "Description": "default VPC security group",
+      "IpPermissions": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [
+            {
+              "UserId": "027087672282",
+              "GroupId": "sg-090d92bd87212a26f"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ],
+  "ecs": {
+    "clusters": [
+      {
+        "clusterArn": "arn:aws:ecs:us-east-1:027087672282:cluster/carefree-crocodile-bf3zi5",
+        "clusterName": "carefree-crocodile-bf3zi5",
+        "status": "ACTIVE",
+        "registeredContainerInstancesCount": 0,
+        "runningTasksCount": 0,
+        "pendingTasksCount": 0,
+        "activeServicesCount": 0,
+        "statistics": [],
+        "tags": [],
+        "settings": [],
+        "capacityProviders": [
+          "FARGATE",
+          "FARGATE_SPOT"
+        ],
+        "defaultCapacityProviderStrategy": []
+      }
+    ],
+    "services": [],
+    "task_definitions": [],
+    "tasks": []
+  },
+  "ecs_scheduled_tasks": [],
+  "ecs_metrics": {
+    "clusters": [
+      {
+        "clusterName": "carefree-crocodile-bf3zi5",
+        "cpu": {},
+        "memory": {}
+      }
+    ],
+    "services": []
+  },
+  "ecs_event_history": [
+    {
+      "EventId": "a316a9a2-fd14-4c95-82e7-b73986e01cbe",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "AKIAQMTUNCPNKMZBKXAF",
+      "EventTime": "2026-03-19 16:45:33+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "CodexVSCode",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAQMTUNCPNMRP4Z36HW\",\"arn\":\"arn:aws:iam::027087672282:user/CodexVSCode\",\"accountId\":\"027087672282\",\"accessKeyId\":\"AKIAQMTUNCPNKMZBKXAF\",\"userName\":\"CodexVSCode\"},\"eventTime\":\"2026-03-19T13:45:33Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"aws-cli/2.34.7 md/awscrt#0.31.2 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.13.11 md/pyimpl#CPython m/E,C,b,n,Z cfg/retry-mode#standard md/installer#exe md/prompt#off md/command#ecs.list-clusters\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"52223718-7cb0-4195-99f9-01fe1af368bc\",\"eventID\":\"a316a9a2-fd14-4c95-82e7-b73986e01cbe\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "5630faab-7fd9-4ebe-b4b4-5b06cbbbb22d",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNCTNAX7RF",
+      "EventTime": "2026-03-19 16:38:51+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNCTNAX7RF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:38:51Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"maxResults\":100},\"responseElements\":null,\"requestID\":\"fdb1e670-e7ca-4622-80c7-614665422276\",\"eventID\":\"5630faab-7fd9-4ebe-b4b4-5b06cbbbb22d\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "cd2f5fe5-0e63-451f-88e3-120f306cad7c",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNCTNAX7RF",
+      "EventTime": "2026-03-19 16:38:51+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNCTNAX7RF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:38:51Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"arn:aws:ecs:us-east-1:027087672282:cluster/carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\"]},\"responseElements\":null,\"requestID\":\"270e272c-02e7-4072-a935-869a8dacb162\",\"eventID\":\"cd2f5fe5-0e63-451f-88e3-120f306cad7c\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "723f86f0-ffac-444c-b9ff-bbf3b0926efe",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNEIU6BYVR",
+      "EventTime": "2026-03-19 16:21:17+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNEIU6BYVR\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:21:17Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"arn:aws:ecs:us-east-1:027087672282:cluster/carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\"]},\"responseElements\":null,\"requestID\":\"741a0959-1893-4cb0-b371-7fc6286c672f\",\"eventID\":\"723f86f0-ffac-444c-b9ff-bbf3b0926efe\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "da299fd4-268c-450b-9624-bf6e313c1738",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNEIU6BYVR",
+      "EventTime": "2026-03-19 16:21:16+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNEIU6BYVR\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:21:16Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"maxResults\":100},\"responseElements\":null,\"requestID\":\"c7f213ac-3127-454d-8311-4871c6491e09\",\"eventID\":\"da299fd4-268c-450b-9624-bf6e313c1738\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "582c5ad1-81e1-4994-9314-484e6cfbfc09",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:16:29+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:16:29Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"7a3108cd-84b5-46bd-b226-05442c2cecda\",\"eventID\":\"582c5ad1-81e1-4994-9314-484e6cfbfc09\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "4689034e-4c99-4546-aa52-ecb5233a76f2",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:15:13+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:15:13Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"53b647f2-0b47-40b4-9326-a3c200965e00\",\"eventID\":\"4689034e-4c99-4546-aa52-ecb5233a76f2\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "078225ad-342a-41bf-9a98-61531d882123",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:14:49+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:14:49Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"f486ce8e-8ae7-4c10-a5e2-c128346a0b83\",\"eventID\":\"078225ad-342a-41bf-9a98-61531d882123\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "fcdda903-8f96-4889-9fdb-110b2cd13655",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNFVSJH3BF",
+      "EventTime": "2026-03-19 16:14:43+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "resource-explorer-2",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"AssumedRole\",\"principalId\":\"AROAQMTUNCPNPOLNWOZBG:resource-explorer-2\",\"arn\":\"arn:aws:sts::027087672282:assumed-role/AWSServiceRoleForResourceExplorer/resource-explorer-2\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNFVSJH3BF\",\"sessionContext\":{\"sessionIssuer\":{\"type\":\"Role\",\"principalId\":\"AROAQMTUNCPNPOLNWOZBG\",\"arn\":\"arn:aws:iam::027087672282:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer\",\"accountId\":\"027087672282\",\"userName\":\"AWSServiceRoleForResourceExplorer\"},\"attributes\":{\"creationDate\":\"2026-03-19T13:14:43Z\",\"mfaAuthenticated\":\"false\"}},\"invokedBy\":\"resource-explorer-2.amazonaws.com\"},\"eventTime\":\"2026-03-19T13:14:43Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"resource-explorer-2.amazonaws.com\",\"userAgent\":\"resource-explorer-2.amazonaws.com\",\"requestParameters\":{\"clusters\":[\"arn:aws:ecs:us-east-1:027087672282:cluster/carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"CONFIGURATIONS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\"]},\"responseElements\":null,\"requestID\":\"d86d0a0c-ba48-4b1b-8147-b0f1f7141f08\",\"eventID\":\"fcdda903-8f96-4889-9fdb-110b2cd13655\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\"}"
+    },
+    {
+      "EventId": "594c566a-4cba-4d91-8cd1-3746e0ef6a0c",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:14:07+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:14:07Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"e5e69c86-4477-4ebe-8f0f-1ed4916cf040\",\"eventID\":\"594c566a-4cba-4d91-8cd1-3746e0ef6a0c\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "bd736b95-f683-45ed-bf28-633a6cad3482",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:13:58+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:13:58Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"b421af3b-35ed-4382-932e-c8ffd78b04f7\",\"eventID\":\"bd736b95-f683-45ed-bf28-633a6cad3482\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "b920f4c2-a072-4f81-a792-4f0ff04fae65",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:56+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:56Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"c2bf0253-4988-41e2-8cbc-9dc7200f96a9\",\"eventID\":\"b920f4c2-a072-4f81-a792-4f0ff04fae65\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "a3acd239-7fa5-4664-86f6-b8487703313b",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:19+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:19Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"157de91d-83e6-47f2-ba32-e7330d6c752b\",\"eventID\":\"a3acd239-7fa5-4664-86f6-b8487703313b\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "7f570be5-45a1-43b3-9a0f-b82fb7c6f7ed",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:18+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:18Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"maxResults\":100},\"responseElements\":null,\"requestID\":\"fb4f0d17-b6f5-4ea7-90e4-dfe92c69ca69\",\"eventID\":\"7f570be5-45a1-43b3-9a0f-b82fb7c6f7ed\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "80ba0905-e9b0-4255-bf6b-f1636b5d0ef0",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:14+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:14Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"d2ec0a17-ca3f-4a47-b1e6-dd1e2cca7d90\",\"eventID\":\"80ba0905-e9b0-4255-bf6b-f1636b5d0ef0\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "32a0cd2a-7b41-4c50-84a1-511a63988e2b",
+      "EventName": "DescribeCapacityProviders",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeCapacityProviders\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"capacityProviders\":[\"FARGATE\"]},\"responseElements\":null,\"requestID\":\"36847ee7-81ec-4b33-a7f6-06f1bb93a56a\",\"eventID\":\"32a0cd2a-7b41-4c50-84a1-511a63988e2b\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "35fd1de2-9f90-493e-ab25-1d111e4496de",
+      "EventName": "ListContainerInstances",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListContainerInstances\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"cluster\":\"carefree-crocodile-bf3zi5\",\"filter\":\"attribute:ecs.capability.external exists\",\"maxResults\":1},\"responseElements\":null,\"requestID\":\"f3c17aff-bcc3-4b99-a520-dfa5d811df3f\",\"eventID\":\"35fd1de2-9f90-493e-ab25-1d111e4496de\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "511a7ee1-a9c4-42e7-8b2b-965a4b6c0f64",
+      "EventName": "ListContainerInstances",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListContainerInstances\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"cluster\":\"carefree-crocodile-bf3zi5\",\"filter\":\"attribute:ecs.capability.external not_exists\",\"maxResults\":1},\"responseElements\":null,\"requestID\":\"baec7ded-0ca2-4604-a8be-f3e5cbf01e78\",\"eventID\":\"511a7ee1-a9c4-42e7-8b2b-965a4b6c0f64\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "67fc7d47-bfb8-446e-8118-3bab41882f7b",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"TAGS\"]},\"responseElements\":null,\"requestID\":\"cc0d6c37-2280-4a03-a307-4e53056664b6\",\"eventID\":\"67fc7d47-bfb8-446e-8118-3bab41882f7b\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "78ade149-c74f-4000-bcc8-c91bf1544a23",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"]},\"responseElements\":null,\"requestID\":\"ad25cb07-49b1-43ae-a3de-f29219179bfb\",\"eventID\":\"78ade149-c74f-4000-bcc8-c91bf1544a23\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "8e8c9e2d-2c59-4a12-a8fd-d717110e918d",
+      "EventName": "DescribeCapacityProviders",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeCapacityProviders\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"capacityProviders\":[\"FARGATE\"]},\"responseElements\":null,\"requestID\":\"06ef1e55-8c88-48d9-9417-62469cae98a5\",\"eventID\":\"8e8c9e2d-2c59-4a12-a8fd-d717110e918d\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "ae5308cd-cbf1-4fd3-98be-58cf54974d5d",
+      "EventName": "DescribeCapacityProviders",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeCapacityProviders\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"cluster\":\"carefree-crocodile-bf3zi5\"},\"responseElements\":null,\"requestID\":\"68655dec-1571-4f05-b2bc-a43f6bbf4542\",\"eventID\":\"ae5308cd-cbf1-4fd3-98be-58cf54974d5d\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "befa8149-a843-42fd-aa5f-a1ff56d6b089",
+      "EventName": "ListTaskDefinitionFamilies",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListTaskDefinitionFamilies\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"status\":\"ACTIVE\",\"maxResults\":100},\"responseElements\":null,\"requestID\":\"62059aab-81a4-462e-a53a-83f95a792ef3\",\"eventID\":\"befa8149-a843-42fd-aa5f-a1ff56d6b089\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "cdc23728-8224-4598-9797-e9d78f4ae2f9",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"]},\"responseElements\":null,\"requestID\":\"e25f4ad9-d8d7-45f1-96a1-00706cc35e66\",\"eventID\":\"cdc23728-8224-4598-9797-e9d78f4ae2f9\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "d707e799-e277-4cbd-9295-47b7476f2261",
+      "EventName": "DescribeCapacityProviders",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeCapacityProviders\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"capacityProviders\":[\"FARGATE\",\"FARGATE_SPOT\"]},\"responseElements\":null,\"requestID\":\"8fa55d13-47e5-46bc-9ad4-8e06a9b364b6\",\"eventID\":\"d707e799-e277-4cbd-9295-47b7476f2261\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "d758f3ca-2d13-4c3e-b705-0f39210bb8a6",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"]},\"responseElements\":null,\"requestID\":\"5fb3f07b-bb40-4cf3-89c1-f17d338cb08d\",\"eventID\":\"d758f3ca-2d13-4c3e-b705-0f39210bb8a6\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "d81a3545-e4e2-4498-be3d-a6d308d07414",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"]},\"responseElements\":null,\"requestID\":\"63453459-e0ba-435f-845f-e568604c9959\",\"eventID\":\"d81a3545-e4e2-4498-be3d-a6d308d07414\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "df973ca7-87b9-4c3e-aaba-972162e696d4",
+      "EventName": "DescribeCapacityProviders",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeCapacityProviders\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"capacityProviders\":[\"FARGATE\",\"FARGATE_SPOT\"]},\"responseElements\":null,\"requestID\":\"09b48bda-b88b-4d29-89b7-46bfc9a163f7\",\"eventID\":\"df973ca7-87b9-4c3e-aaba-972162e696d4\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "e0aaa3ed-3dfb-4398-a8f8-e0fc8ef9ba8a",
+      "EventName": "DescribeCapacityProviders",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:06+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:06Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeCapacityProviders\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"capacityProviders\":[\"FARGATE\"]},\"responseElements\":null,\"requestID\":\"c122c8c8-3bdc-421c-ba97-db486f7700db\",\"eventID\":\"e0aaa3ed-3dfb-4398-a8f8-e0fc8ef9ba8a\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "7593d421-c3ac-49d3-993e-946d380fed9b",
+      "EventName": "ListTasks",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:02+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:02Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListTasks\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"cluster\":\"carefree-crocodile-bf3zi5\"},\"responseElements\":null,\"requestID\":\"13356f2d-495c-4faf-8799-896f51d70c65\",\"eventID\":\"7593d421-c3ac-49d3-993e-946d380fed9b\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "a74f0fa0-9dd1-4244-841c-f12ee96da844",
+      "EventName": "ListServices",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:02+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:02Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListServices\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"cluster\":\"carefree-crocodile-bf3zi5\",\"maxResults\":100},\"responseElements\":null,\"requestID\":\"c790c509-8a67-4a40-9da1-fa700f81a048\",\"eventID\":\"a74f0fa0-9dd1-4244-841c-f12ee96da844\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "9e474264-131c-4272-b905-1699cdbf8181",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:12:01+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:12:01Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\",\"CONFIGURATIONS\"]},\"responseElements\":null,\"requestID\":\"94032e1f-10db-4bf7-93da-e6afe84f655a\",\"eventID\":\"9e474264-131c-4272-b905-1699cdbf8181\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "4ed7e9d2-e991-41d1-8095-104a3c8cae9d",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNJCRBIGM3",
+      "EventTime": "2026-03-19 16:11:57+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNJCRBIGM3\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}},\"invokedBy\":\"cloudformation.amazonaws.com\"},\"eventTime\":\"2026-03-19T13:11:57Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"cloudformation.amazonaws.com\",\"userAgent\":\"cloudformation.amazonaws.com\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"TAGS\",\"CONFIGURATIONS\",\"SETTINGS\"]},\"responseElements\":null,\"requestID\":\"3381bd1f-3523-4330-b826-54a87eb1824b\",\"eventID\":\"4ed7e9d2-e991-41d1-8095-104a3c8cae9d\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "aa33092a-30b7-4c7e-ad4e-5d86bf7c93d2",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:57+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:57Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"arn:aws:ecs:us-east-1:027087672282:cluster/carefree-crocodile-bf3zi5\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\"]},\"responseElements\":null,\"requestID\":\"7cb82d3f-32a2-4d5a-b2c0-612009124294\",\"eventID\":\"aa33092a-30b7-4c7e-ad4e-5d86bf7c93d2\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "b985438b-deb2-4ec8-8ca1-ed6720cd5a19",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNFX6MVAUC",
+      "EventTime": "2026-03-19 16:11:57+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNFX6MVAUC\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}},\"invokedBy\":\"cloudformation.amazonaws.com\"},\"eventTime\":\"2026-03-19T13:11:57Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"cloudformation.amazonaws.com\",\"userAgent\":\"cloudformation.amazonaws.com\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"TAGS\",\"CONFIGURATIONS\",\"SETTINGS\"]},\"responseElements\":null,\"requestID\":\"da06a692-47d4-448d-b34b-b4563c0868fb\",\"eventID\":\"b985438b-deb2-4ec8-8ca1-ed6720cd5a19\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "0cbd380f-3661-45d7-ae58-f7050cdbfdde",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:56+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:56Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"default\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\"]},\"responseElements\":null,\"requestID\":\"290fa432-1f63-4ead-9200-0bacdad98b26\",\"eventID\":\"0cbd380f-3661-45d7-ae58-f7050cdbfdde\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "214e6fae-bd99-4f15-8f99-1ae2c69f5a5c",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:56+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:56Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"maxResults\":100},\"responseElements\":null,\"requestID\":\"fa846fba-d62b-4efa-9ab6-a0355ce573ce\",\"eventID\":\"214e6fae-bd99-4f15-8f99-1ae2c69f5a5c\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "8d5ec112-5a06-48f3-adf8-71a4afe0f3ac",
+      "EventName": "CreateCluster",
+      "ReadOnly": "false",
+      "AccessKeyId": "ASIAQMTUNCPNC5P6GCWR",
+      "EventTime": "2026-03-19 16:11:54+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [
+        {
+          "ResourceType": "AWS::ECS::Cluster",
+          "ResourceName": "carefree-crocodile-bf3zi5"
+        }
+      ],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNC5P6GCWR\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}},\"invokedBy\":\"cloudformation.amazonaws.com\"},\"eventTime\":\"2026-03-19T13:11:54Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"CreateCluster\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"cloudformation.amazonaws.com\",\"userAgent\":\"cloudformation.amazonaws.com\",\"requestParameters\":{\"clusterName\":\"carefree-crocodile-bf3zi5\",\"tags\":[{\"key\":\"aws:cloudformation:stack-name\",\"value\":\"Infra-ECS-Cluster-carefree-crocodile-bf3zi5-326d268b\"},{\"key\":\"aws:cloudformation:logical-id\",\"value\":\"ECSCluster\"},{\"key\":\"aws:cloudformation:stack-id\",\"value\":\"arn:aws:cloudformation:us-east-1:027087672282:stack/Infra-ECS-Cluster-carefree-crocodile-bf3zi5-326d268b/2f067e50-2395-11f1-9077-0affcfc5914f\"}],\"settings\":[{\"name\":\"containerInsights\",\"value\":\"disabled\"}],\"configuration\":{\"executeCommandConfiguration\":{\"logging\":\"DEFAULT\"}},\"capacityProviders\":[\"FARGATE\",\"FARGATE_SPOT\"],\"defaultCapacityProviderStrategy\":[]},\"responseElements\":{\"cluster\":{\"clusterArn\":\"arn:aws:ecs:us-east-1:027087672282:cluster/carefree-crocodile-bf3zi5\",\"clusterName\":\"carefree-crocodile-bf3zi5\",\"configuration\":{\"executeCommandConfiguration\":{\"logging\":\"DEFAULT\"}},\"status\":\"ACTIVE\",\"registeredContainerInstancesCount\":0,\"runningTasksCount\":0,\"pendingTasksCount\":0,\"activeServicesCount\":0,\"statistics\":[],\"tags\":[{\"key\":\"aws:cloudformation:stack-name\",\"value\":\"Infra-ECS-Cluster-carefree-crocodile-bf3zi5-326d268b\"},{\"key\":\"aws:cloudformation:stack-id\",\"value\":\"arn:aws:cloudformation:us-east-1:027087672282:stack/Infra-ECS-Cluster-carefree-crocodile-bf3zi5-326d268b/2f067e50-2395-11f1-9077-0affcfc5914f\"},{\"key\":\"aws:cloudformation:logical-id\",\"value\":\"ECSCluster\"}],\"settings\":[{\"name\":\"containerInsights\",\"value\":\"disabled\"}],\"capacityProviders\":[\"FARGATE\",\"FARGATE_SPOT\"],\"defaultCapacityProviderStrategy\":[]},\"clusterCount\":1},\"requestID\":\"b0f6b7a2-ed23-443b-883d-5a34ecb63944\",\"eventID\":\"8d5ec112-5a06-48f3-adf8-71a4afe0f3ac\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "8872a89b-4a43-4ee1-b698-23245579594a",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:49+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:49Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"maxResults\":100},\"responseElements\":null,\"requestID\":\"15e31fbb-46f1-403c-a2a9-eef4b45e7fbf\",\"eventID\":\"8872a89b-4a43-4ee1-b698-23245579594a\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "eb8382b8-8ed7-47fe-9d29-673caf3de5ac",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNC5P6GCWR",
+      "EventTime": "2026-03-19 16:11:49+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNC5P6GCWR\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}},\"invokedBy\":\"cloudformation.amazonaws.com\"},\"eventTime\":\"2026-03-19T13:11:49Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"cloudformation.amazonaws.com\",\"userAgent\":\"cloudformation.amazonaws.com\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"],\"include\":[\"TAGS\",\"CONFIGURATIONS\",\"SETTINGS\"]},\"responseElements\":null,\"requestID\":\"b3f9885a-cee5-4e93-aaac-6a00dbcf41f5\",\"eventID\":\"eb8382b8-8ed7-47fe-9d29-673caf3de5ac\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "70f98fc1-cb01-4d88-b783-f58d5a0c6b7c",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:47+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:47Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"default\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\"]},\"responseElements\":null,\"requestID\":\"2fc8ec90-682a-4238-8e62-1bae128db211\",\"eventID\":\"70f98fc1-cb01-4d88-b783-f58d5a0c6b7c\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "b1965c40-9fea-416b-a020-e491306b3a03",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:45+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:45Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"carefree-crocodile-bf3zi5\"]},\"responseElements\":null,\"requestID\":\"96a9307b-e7af-4a7c-a318-28956bb619ec\",\"eventID\":\"b1965c40-9fea-416b-a020-e491306b3a03\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "5373e768-6313-48a8-b1a2-226f2e8cc99d",
+      "EventName": "ListAccountSettings",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:43+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:43Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListAccountSettings\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"name\":\"tagResourceAuthorization\",\"effectiveSettings\":true,\"maxResults\":1},\"responseElements\":null,\"requestID\":\"d0929c18-9fc0-414e-b4b7-2937961f5022\",\"eventID\":\"5373e768-6313-48a8-b1a2-226f2e8cc99d\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "ae204300-0def-48ba-b82f-3d77b93e77d4",
+      "EventName": "ListAccountSettings",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:42+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:42Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListAccountSettings\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"name\":\"containerInsights\",\"effectiveSettings\":true,\"maxResults\":1},\"responseElements\":null,\"requestID\":\"26652049-3e43-42ec-a64d-b5a207a0c5ad\",\"eventID\":\"ae204300-0def-48ba-b82f-3d77b93e77d4\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "c70afaf4-c6da-46cb-934c-a45b960e967c",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:41+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:41Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"maxResults\":100},\"responseElements\":null,\"requestID\":\"00c45325-f11a-4325-a71f-084f167abc03\",\"eventID\":\"c70afaf4-c6da-46cb-934c-a45b960e967c\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "d2ec50f2-07f0-466f-920e-b9f642d12825",
+      "EventName": "DescribeClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "ASIAQMTUNCPNLV5XYGGF",
+      "EventTime": "2026-03-19 16:11:41+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "root",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"Root\",\"principalId\":\"027087672282\",\"arn\":\"arn:aws:iam::027087672282:root\",\"accountId\":\"027087672282\",\"accessKeyId\":\"ASIAQMTUNCPNLV5XYGGF\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-03-19T08:25:48Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-03-19T13:11:41Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"DescribeClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36\",\"requestParameters\":{\"clusters\":[\"default\"],\"include\":[\"ATTACHMENTS\",\"SETTINGS\",\"STATISTICS\",\"TAGS\"]},\"responseElements\":null,\"requestID\":\"eb5b1c8d-3405-4977-a550-b83696fc8a65\",\"eventID\":\"d2ec50f2-07f0-466f-920e-b9f642d12825\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"},\"sessionCredentialFromConsole\":\"true\"}"
+    },
+    {
+      "EventId": "c4dc9b9a-0586-496f-874b-7ef7816940bd",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "AKIAQMTUNCPNKMZBKXAF",
+      "EventTime": "2026-03-19 13:45:35+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "CodexVSCode",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAQMTUNCPNMRP4Z36HW\",\"arn\":\"arn:aws:iam::027087672282:user/CodexVSCode\",\"accountId\":\"027087672282\",\"accessKeyId\":\"AKIAQMTUNCPNKMZBKXAF\",\"userName\":\"CodexVSCode\"},\"eventTime\":\"2026-03-19T10:45:35Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Boto3/1.42.68 md/Botocore#1.42.68 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.13.4 md/pyimpl#CPython m/D,b,Z cfg/retry-mode#legacy Botocore/1.42.68\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"94b70b0e-40e5-48ac-8746-f573fc3b1868\",\"eventID\":\"c4dc9b9a-0586-496f-874b-7ef7816940bd\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "94b5d78c-1c8d-487c-a0fc-547db948e023",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "AKIAQMTUNCPNKMZBKXAF",
+      "EventTime": "2026-03-19 13:39:23+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "CodexVSCode",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAQMTUNCPNMRP4Z36HW\",\"arn\":\"arn:aws:iam::027087672282:user/CodexVSCode\",\"accountId\":\"027087672282\",\"accessKeyId\":\"AKIAQMTUNCPNKMZBKXAF\",\"userName\":\"CodexVSCode\"},\"eventTime\":\"2026-03-19T10:39:23Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Boto3/1.42.68 md/Botocore#1.42.68 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.13.4 md/pyimpl#CPython m/b,D,Z cfg/retry-mode#legacy Botocore/1.42.68\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"7a64ca45-0702-44e1-bc90-af81a6be868d\",\"eventID\":\"94b5d78c-1c8d-487c-a0fc-547db948e023\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "f270aecf-d911-4197-be39-830c6eb9ddb3",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "AKIAQMTUNCPNKMZBKXAF",
+      "EventTime": "2026-03-19 13:03:41+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "CodexVSCode",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAQMTUNCPNMRP4Z36HW\",\"arn\":\"arn:aws:iam::027087672282:user/CodexVSCode\",\"accountId\":\"027087672282\",\"accessKeyId\":\"AKIAQMTUNCPNKMZBKXAF\",\"userName\":\"CodexVSCode\"},\"eventTime\":\"2026-03-19T10:03:41Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Boto3/1.42.68 md/Botocore#1.42.68 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.13.4 md/pyimpl#CPython m/D,Z,b cfg/retry-mode#legacy Botocore/1.42.68\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"baec2bc4-b785-485d-94dd-abe6f9c11ffd\",\"eventID\":\"f270aecf-d911-4197-be39-830c6eb9ddb3\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"}}"
+    },
+    {
+      "EventId": "bead124b-753d-4273-85e6-cf3e79d6134c",
+      "EventName": "ListClusters",
+      "ReadOnly": "true",
+      "AccessKeyId": "AKIAQMTUNCPNKMZBKXAF",
+      "EventTime": "2026-03-19 12:50:18+03:00",
+      "EventSource": "ecs.amazonaws.com",
+      "Username": "CodexVSCode",
+      "Resources": [],
+      "CloudTrailEvent": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAQMTUNCPNMRP4Z36HW\",\"arn\":\"arn:aws:iam::027087672282:user/CodexVSCode\",\"accountId\":\"027087672282\",\"accessKeyId\":\"AKIAQMTUNCPNKMZBKXAF\",\"userName\":\"CodexVSCode\"},\"eventTime\":\"2026-03-19T09:50:18Z\",\"eventSource\":\"ecs.amazonaws.com\",\"eventName\":\"ListClusters\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"185.199.103.66\",\"userAgent\":\"Boto3/1.42.68 md/Botocore#1.42.68 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.13.4 md/pyimpl#CPython m/Z,b,D cfg/retry-mode#legacy Botocore/1.42.68\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"06c0c6e4-9206-4a6f-92fb-b8ee929a5f04\",\"eventID\":\"bead124b-753d-4273-85e6-cf3e79d6134c\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"027087672282\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ecs.us-east-1.amazonaws.com\"}}"
+    }
+  ],
+  "dependency_graph": {
+    "nodes": [
+      {
+        "id": "arn:aws:sqs:us-east-1:027087672282:agent-error-queue",
+        "type": "sqs",
+        "name": "agent-error-queue"
+      },
+      {
+        "id": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks-dlq.fifo",
+        "type": "sqs",
+        "name": "agent-fix-tasks-dlq.fifo"
+      },
+      {
+        "id": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks.fifo",
+        "type": "sqs",
+        "name": "agent-fix-tasks.fifo"
+      },
+      {
+        "id": "arn:aws:sqs:us-east-1:027087672282:connector-tasks.fifo",
+        "type": "sqs",
+        "name": "connector-tasks.fifo"
+      },
+      {
+        "id": "arn:aws:sqs:us-east-1:027087672282:plan-executor-queue",
+        "type": "sqs",
+        "name": "plan-executor-queue"
+      },
+      {
+        "id": "arn:aws:iam::027087672282:role/remediator-role",
+        "type": "iam-role",
+        "name": "remediator-role"
+      },
+      {
+        "id": "arn:aws:iam::027087672282:role/task-dispatcher-role",
+        "type": "iam-role",
+        "name": "task-dispatcher-role"
+      },
+      {
+        "id": "arn:aws:iam::027087672282:role/plan-executor-role",
+        "type": "iam-role",
+        "name": "plan-executor-role"
+      },
+      {
+        "id": "arn:aws:iam::027087672282:role/agent-planner-role",
+        "type": "iam-role",
+        "name": "agent-planner-role"
+      },
+      {
+        "id": "arn:aws:iam::027087672282:role/lambda-basic-role",
+        "type": "iam-role",
+        "name": "lambda-basic-role"
+      },
+      {
+        "id": "arn:aws:codebuild:us-east-1:027087672282:project/aws-dev-agent-tests",
+        "type": "codebuild-project",
+        "name": "aws-dev-agent-tests"
+      },
+      {
+        "id": "aws-dev-agent-codebuild-artifacts-027087672282-us-east-1",
+        "type": "s3-bucket",
+        "name": "aws-dev-agent-codebuild-artifacts-027087672282-us-east-1"
+      },
+      {
+        "id": "hippa-signer-artifacts-027087672282",
+        "type": "s3-bucket",
+        "name": "hippa-signer-artifacts-027087672282"
+      },
+      {
+        "id": "arn:aws:secretsmanager:us-east-1:027087672282:secret:hippa-signer/github/pat-XPcYpy",
+        "type": "secret",
+        "name": "hippa-signer/github/pat"
+      },
+      {
+        "id": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_errors",
+        "type": "dynamodb",
+        "name": "agent_errors"
+      },
+      {
+        "id": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_fix_plans",
+        "type": "dynamodb",
+        "name": "agent_fix_plans"
+      },
+      {
+        "id": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_tasks",
+        "type": "dynamodb",
+        "name": "agent_tasks"
+      },
+      {
+        "id": "arn:aws:dynamodb:us-east-1:027087672282:table/clinics",
+        "type": "dynamodb",
+        "name": "clinics"
+      },
+      {
+        "id": "arn:aws:dynamodb:us-east-1:027087672282:table/consent_events",
+        "type": "dynamodb",
+        "name": "consent_events"
+      },
+      {
+        "id": "arn:aws:dynamodb:us-east-1:027087672282:table/consents",
+        "type": "dynamodb",
+        "name": "consents"
+      },
+      {
+        "id": "arn:aws:dynamodb:us-east-1:027087672282:table/idempotency_locks",
+        "type": "dynamodb",
+        "name": "idempotency_locks"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:remediator",
+        "type": "lambda",
+        "name": "remediator"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:task-dispatcher",
+        "type": "lambda",
+        "name": "task-dispatcher"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:ai-orchestrator",
+        "type": "lambda",
+        "name": "ai-orchestrator"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:connector-worker",
+        "type": "lambda",
+        "name": "connector-worker"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:agent-planner",
+        "type": "lambda",
+        "name": "agent-planner"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:setup-agent",
+        "type": "lambda",
+        "name": "setup-agent"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:test-lambda-integration",
+        "type": "lambda",
+        "name": "test-lambda-integration"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:plan-executor",
+        "type": "lambda",
+        "name": "plan-executor"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:hello-world-fn",
+        "type": "lambda",
+        "name": "hello-world-fn"
+      },
+      {
+        "id": "arn:aws:lambda:us-east-1:027087672282:function:log-collector",
+        "type": "lambda",
+        "name": "log-collector"
+      }
+    ],
+    "edges": [
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:remediator",
+        "to": "arn:aws:iam::027087672282:role/remediator-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:task-dispatcher",
+        "to": "arn:aws:iam::027087672282:role/task-dispatcher-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:ai-orchestrator",
+        "to": "arn:aws:iam::027087672282:role/plan-executor-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:connector-worker",
+        "to": "arn:aws:iam::027087672282:role/setup-agent-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:agent-planner",
+        "to": "arn:aws:iam::027087672282:role/agent-planner-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:setup-agent",
+        "to": "arn:aws:iam::027087672282:role/setup-agent-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:test-lambda-integration",
+        "to": "arn:aws:iam::027087672282:role/lambda-basic-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:plan-executor",
+        "to": "arn:aws:iam::027087672282:role/plan-executor-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:hello-world-fn",
+        "to": "arn:aws:iam::027087672282:role/lambda-basic-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:log-collector",
+        "to": "arn:aws:iam::027087672282:role/setup-agent-role",
+        "relationship": "assumes-role"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:remediator",
+        "to": "arn:aws:sqs:us-east-1:027087672282:agent-fix-tasks.fifo",
+        "relationship": "event-source-mapping"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:task-dispatcher",
+        "to": "arn:aws:dynamodb:us-east-1:027087672282:table/agent_errors/stream/2026-02-23T07:46:15.921",
+        "relationship": "event-source-mapping"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:connector-worker",
+        "to": "arn:aws:sqs:us-east-1:027087672282:connector-tasks.fifo",
+        "relationship": "event-source-mapping"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:agent-planner",
+        "to": "arn:aws:sqs:us-east-1:027087672282:agent-error-queue",
+        "relationship": "event-source-mapping"
+      },
+      {
+        "from": "arn:aws:lambda:us-east-1:027087672282:function:plan-executor",
+        "to": "arn:aws:sqs:us-east-1:027087672282:plan-executor-queue",
+        "relationship": "event-source-mapping"
+      },
+      {
+        "from": "events.amazonaws.com",
+        "to": "arn:aws:lambda:us-east-1:027087672282:function:plan-executor",
+        "relationship": "invoke-permission",
+        "source_arn": "arn:aws:events:us-east-1:027087672282:rule/plan-executor-every-minute"
+      },
+      {
+        "from": "logs.amazonaws.com",
+        "to": "arn:aws:lambda:us-east-1:027087672282:function:log-collector",
+        "relationship": "invoke-permission",
+        "source_arn": "arn:aws:logs:us-east-1:027087672282:log-group:/aws/lambda/connector-worker:*"
+      }
+    ]
+  }
+}
